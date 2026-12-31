@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客氣典 - 烏衣行</title>
+<meta name="description" content="教育部臺灣客語辭典六語言查詢：四縣、海陸、大埔、饒平、詔安、南四縣，支援拼音、正則與烏衣行代號。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥷</text></svg>">
+<link rel="stylesheet" href="hakka-font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🥷 客氣典 - 烏衣行</h1>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button id="tab-hakka" class="tab active">客語</button>
+    <button id="tab-chinese" class="tab">華語</button>
+    <span class="spacer"></span>
+    <button id="regex-toggle" class="linklike" title="正則表達式查詢">.* 正則</button>
+    <button id="code-help-toggle" class="linklike">代號</button>
+  </div>
+
+  <div class="searchbox">
+    <span id="search-icon">🔍</span>
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off"
+           placeholder="查客語漢字、拼音或代號，如 好天、ngai5、AA">
+    <button id="clear" hidden aria-label="清除">✕</button>
+    <div id="suggest" hidden></div>
+  </div>
+
+  <div id="code-help" hidden>
+    <p><b>烏衣行代號</b>（聲調數字 1陰平 2上聲 3去聲 4陰入 5陽平 6陽入 7陽去，0任意）</p>
+    <ul>
+      <li><code>ngai5</code> 拼音＋聲調；<code>an2 zii2 se3</code> 多音節</li>
+      <li><code>w</code> 一個漢字、<code>y</code> 一個音節，如 <code>ww</code> 兩字詞、<code>風 y y</code></li>
+      <li><code>AA</code> 疊字、<code>ABB</code>、<code>AABB</code></li>
+      <li>空格分詞：<code>天 地 人</code> 逐詞查；<code>fo ca</code> 依音節序列查</li>
+      <li>正則模式：<code>仔$</code> 以仔結尾、<code>^ng</code> ng 開頭拼音</li>
+    </ul>
+  </div>
+
+  <div id="langs" aria-label="語言"></div>
+  <div id="status"></div>
+  <section id="results"></section>
+  <button id="more" hidden>載入更多</button>
+
+  <section id="categories">
+    <h2>分類瀏覽</h2>
+    <div id="cat-list"></div>
+    <div id="cat-results"></div>
+  </section>
+</main>
+<footer>
+  資料來源：教育部《臺灣客語辭典》，文字與音檔以創用 CC 姓名標示－禁止改作 3.0 臺灣（CC BY-ND 3.0 TW）授權釋出。
+  擴充漢字字型：豆腐烏 Tauhu Oo 子集（SIL OFL 1.1）。
+</footer>
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
